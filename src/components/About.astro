@@ -2,23 +2,42 @@
 import Highlight from "./Highlight.astro";
 ---
 
-<article class="project-card pb-10 mt-6 mb-4">
-  <!-- <h3 class="text-2xl font-semibold mb-2 mt-2">temp</h3> -->
-  <p class="lg:text-xl text-white text-pretty mt-3">
-    <span>I’m a DevOps Engineer with a Bachelor's degree from</span>
-    <Highlight>
-      Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT).
-    </Highlight>
-    <span>
-      Originally from Porbandar, Gujarat, I am currently based in Pune. As a DevOps Engineer,
-    </span>
-    <Highlight>
-      I am passionate about automation, optimization and enhancing system reliability.
-    </Highlight>
-    <span>
-      Outside of work, I enjoy swimming 🏊🏻, hitting the gym 🏋🏻, playing the guitar 🎸, and diving
-      into self-help and mythology books 📚.
-    </span>
+<article class="pb-10 mt-6 mb-4 lg:text-xl text-white text-pretty">
+  <p class="mt-3">
+    I started out in DevOps and SRE. Over the last
+    <Highlight color="green">5+ years</Highlight>
+    my work has grown from pipelines and on-call into owning the infrastructure layer end to end: how
+    it's designed, how it's secured, and how it stays under control as the company grows.
+  </p>
+
+  <ul class="mt-5 space-y-3 text-white/90">
+    <li>
+      <Highlight>Cloud architecture:</Highlight>
+      multi-environment, multi-region platforms on AWS, Kubernetes and Cloudflare, built from zero and
+      defined as code.
+    </li>
+    <li>
+      <Highlight>Infrastructure security:</Highlight>
+      Zero Trust access, SSO and SCIM across company tools, least-privilege IAM, RBAC and network
+      policies, and secret management with scanning in CI.
+    </li>
+    <li>
+      <Highlight>Governance:</Highlight>
+      GDPR-driven regional isolation, automated access lifecycle, deployment guardrails, and tagging for
+      cost accountability.
+    </li>
+  </ul>
+
+  <p class="mt-5">
+    Reliability is still the foundation: observability, incident response, and keeping production
+    boring.
+  </p>
+
+  <p class="mt-5">
+    I hold a Bachelor's degree from
+    <Highlight>Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT).</Highlight>
+    Originally from Porbandar, Gujarat, I'm currently based in Bangalore. Outside of work, I enjoy swimming
+    🏊🏻, hitting the gym 🏋🏻, playing the guitar 🎸, and diving into self-help and mythology books 📚.
   </p>
 </article>
 <p class="lg:text-xl text-white text-pretty mt-3">

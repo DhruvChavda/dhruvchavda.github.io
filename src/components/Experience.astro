@@ -1,185 +1,83 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
+import type { ExperienceSection } from "./ExperienceItem.astro";
 
-const EXPERIENCE = [
+interface Experience {
+  date: string;
+  title: string;
+  company: string;
+  sections: ExperienceSection[];
+  footnote?: string;
+  link?: string;
+}
+
+// In bullets, **text** is highlighted and [text](url) is a link
+const EXPERIENCE: Experience[] = [
   {
     date: "Feb 2025 - Present",
     title: "Senior DevOps Engineer",
     company: "ZZAZZ AI",
-    description: [
-      { type: "bold", content: "• Kubernetes Architecture & Observability:\n" },
-      { type: "text", content: "    - Owned and architected a" },
-      { type: "highlight", content: " secure Kubernetes platform from scratch" },
-      { type: "text", content: " across" },
-      { type: "highlight", content: " 2 environments," },
-      { type: "text", content: " supporting" },
-      { type: "highlight", content: " ~150 microservices" },
-      { type: "text", content: " and serving" },
-      { type: "highlight", content: " ~15K RPS per cluster;" },
-      { type: "text", content: " introduced RBAC, network policies, namespace isolation, and multi-region clusters for" },
-      { type: "highlight", content: " GDPR compliance" },
-      { type: "text", content: " and release safety.\n" },
-      { type: "text", content: "    - Drove an" },
-      { type: "highlight", content: " OSS-first platform strategy" },
-      { type: "text", content: " over vendor tooling across observability, CI/CD, certificate management, and orchestration; adopted" },
-      { type: "highlight", content: " Helm, cert-manager, Kubernetes Operators," },
-      { type: "text", content: " and the" },
-      { type: "highlight", content: " LGTM stack," },
-      { type: "text", content: " cutting licensing costs and avoiding vendor lock-in.\n" },
-      { type: "text", content: "    - Built the platform-wide observability stack from the ground up using" },
-      { type: "highlight", content: " Prometheus, Grafana, Alertmanager," },
-      { type: "text", content: " and" },
-      { type: "highlight", content: " Loki;" },
-      { type: "text", content: " delivered team-specific alerting and dashboards covering nodes, pods, workloads, compute, and networking.\n" },
-      { type: "text", content: "    - Standardized deployment patterns for" },
-      { type: "highlight", content: " 150+ services" },
-      { type: "text", content: " with reusable Helm templates, reducing setup overhead and powering scalable self-service delivery.\n\n" },
-
-      { type: "bold", content: "• Self-Hosted GitLab & CI/CD at Scale:\n" },
-      { type: "text", content: "    - Established and operationalized" },
-      { type: "highlight", content: " self-hosted GitLab" },
-      { type: "text", content: " for" },
-      { type: "highlight", content: " 50+ users, ~300 projects," },
-      { type: "text", content: " and" },
-      { type: "highlight", content: " 20k+ pipeline runs per month;" },
-      { type: "text", content: " transferred" },
-      { type: "highlight", content: " 250+ repositories" },
-      { type: "text", content: " from Bitbucket with zero data loss and added DR automation with" },
-      { type: "highlight", content: " RPO ~24h / RTO ~1h.\n" },
-      { type: "text", content: "    - Streamlined CI/CD on Kubernetes-based runners, cutting container image build times by" },
-      { type: "highlight", content: " 60–70%," },
-      { type: "text", content: " adding" },
-      { type: "highlight", content: " GitLeaks" },
-      { type: "text", content: " security scans, and introducing deployment guardrails such as central" },
-      { type: "highlight", content: " kill switches" },
-      { type: "text", content: " for safer releases.\n\n" },
-
-      { type: "bold", content: "• ZTNA & Infrastructure Security:\n" },
-      { type: "text", content: "    - Architected centralized identity and access management by rolling out" },
-      { type: "highlight", content: " SSO and SCIM across 45+ tools and applications," },
-      { type: "text", content: " standardizing authentication and automating user lifecycle management organization-wide.\n" },
-      { type: "text", content: "    - Strengthened platform access controls by rolling out" },
-      { type: "highlight", content: " Cloudflare ZTNA across 500+ droplets," },
-      { type: "text", content: " onboarding staging and production services behind private-network access patterns.\n" },
-      { type: "text", content: "    - Enabled safer developer access by adding" },
-      { type: "highlight", content: " Cloudflared + ZTNA" },
-      { type: "text", content: " authenticated test endpoints for Kubernetes services and rolling out" },
-      { type: "highlight", content: " Cloudflare Warp" },
-      { type: "text", content: " for" },
-      { type: "highlight", content: " 35+ developers and contractors.\n" },
-      { type: "text", content: "    - Unified multi-cloud operations across" },
-      { type: "highlight", content: " DigitalOcean, AWS, and Cloudflare" },
-      { type: "text", content: " with OAuth-enabled tooling and resource tagging for governance and cost accountability.\n\n" },
-
-      { type: "bold", content: "• Argus — AI Ops Chatbot:\n" },
-      { type: "text", content: "    - Developed" },
-      { type: "highlight", content: " Argus," },
-      { type: "text", content: " an internal AI Ops chatbot on" },
-      { type: "highlight", content: " Kubernetes, Prometheus, and Grafana MCP servers," },
-      { type: "text", content: " reducing" },
-      { type: "highlight", content: " MTTR by 75%" },
-      { type: "text", content: " and unlocking self-serve cluster debugging.\n" },
-      { type: "text", content: "    - Launched an admin dashboard for chatbot monitoring," },
-      { type: "highlight", content: " token cost analytics," },
-      { type: "text", content: " and usage insights.\n\n" },
-
-      { type: "bold", content: "• Cloudflare DNS & Workers:\n" },
-      { type: "text", content: "    - Simplified ingress and edge routing with dynamic DNS allocation and a" },
-      { type: "highlight", content: " single shared load balancer," },
-      { type: "text", content: " eliminating" },
-      { type: "highlight", content: " 60+ load balancers" },
-      { type: "text", content: " and enabling faster, standardized ingress creation.\n" },
-      { type: "text", content: "    - Transitioned" },
-      { type: "highlight", content: " 15+ frontend services" },
-      { type: "text", content: " to" },
-      { type: "highlight", content: " Cloudflare Workers and Pages," },
-      { type: "text", content: " strengthening edge delivery and standardizing end-to-end CI/CD automation for frontend releases.\n\n" },
-
-      { type: "text", content: "Also served as a" },
-      { type: "highlight", content: " 24x7 on-call engineer" },
-      { type: "text", content: " across cloud, platform, and infrastructure, supporting developer enablement, production incident response, and end-to-end platform ownership." },
+    sections: [
+      {
+        heading: "Cloud migration: DigitalOcean → AWS",
+        bullets: [
+          "Led the migration of multiple Kubernetes clusters and **200+ VMs** from DigitalOcean to AWS in **30 days**, with **under 4 hours** of total downtime and **zero data loss**, onto multi-AZ EKS clusters serving **~15K RPS**.",
+          "Defined the AWS landing zone in **Terraform (100% IaC)**, with CI checks and scheduled drift detection, and moved databases to **Graviton (ARM)** for **~40% better performance** and **~35% lower latency**.",
+        ],
+      },
+      {
+        heading: "Kubernetes platform",
+        bullets: [
+          "Architected the platform from scratch for **~150 microservices**, with multi-region clusters for **GDPR**, RBAC and network policies, **Karpenter** autoscaling on spot and shared GPU pools, and GitOps delivery through **Argo CD and Argo Rollouts**.",
+          "Built observability on open-source **Prometheus, Loki, Tempo and Grafana** instead of paid vendors, with team-level dashboards and alerting.",
+          "Replaced **60+ load balancers** with one shared load balancer and dynamic DNS, and moved **15+ frontends** to **Cloudflare Workers and Pages**.",
+        ],
+      },
+      {
+        heading: "Security & governance",
+        bullets: [
+          "Rolled out **SSO and SCIM across 45+ tools**, moved AWS access to [IAM Identity Center with Entra ID](/blogs/migrating-aws-iam-users-to-identity-center-with-entra-id-sso), and put **500+ hosts** behind **Cloudflare Zero Trust**.",
+          "Introduced a mandatory **tagging standard** across every Terraform stack, with **per-team budgets** and cost anomaly alerts, plus secret management with **Infisical** and **GitLeaks** scanning in CI.",
+        ],
+      },
+      {
+        heading: "CI/CD & AI ops",
+        bullets: [
+          "Stood up [self-hosted GitLab](/blogs/self-hosting-gitlab-ee-installation-guide) for **50+ engineers** and **~300 projects** running **20k+ pipelines a month**, migrated **250+ repos** from Bitbucket with zero data loss, and set up [disaster recovery](/blogs/gitlab-disaster-recovery-restore-from-backup) at **RPO ~24h / RTO ~1h**.",
+          "Cut image build times by **60–70%** and standardized deployments for **150+ services** with shared Helm templates and **BoB**, an in-house pipeline generator with built-in rollback.",
+          "Built **Argus**, an AI ops chatbot on Kubernetes, Prometheus and Grafana MCP servers that cut **MTTR by 75%**.",
+        ],
+      },
     ],
+    footnote:
+      "**Employee of the Quarter** (Q3 2025) · 24x7 on-call across cloud, platform and infrastructure · Worked with AWS on migration credits and committed-use discounts",
     link: "https://zzazz.com/",
   },
   {
     date: "Feb 2024 - Feb 2025",
     title: "Software Development Engineer-2 (DevOps)",
     company: "Mindtickle",
-    description: [
-      { type: "bold", content: "• Istio Service Mesh:\n" },
-      { type: "text", content: "    - Reduced" },
-      { type: "highlight", content: " inter-AZ data transfer costs by 70%" },
-      { type: "text", content: " through Istio locality-aware traffic management and expanded mesh visibility with" },
-      { type: "highlight", content: " Grafana dashboards" },
-      { type: "text", content: " for both control plane and data plane observability.\n" },
-      { type: "text", content: "    - Delivered" },
-      { type: "highlight", content: " zero-downtime" },
-      { type: "text", content: " Istio upgrades in production by introducing a" },
-      { type: "highlight", content: " canary upgrade strategy" },
-      { type: "text", content: " and transitioning mesh deployments to" },
-      { type: "highlight", content: " Helm-based" },
-      { type: "text", content: " version control.\n" },
-      { type: "text", content: "    - Operated" },
-      { type: "highlight", content: " Istio service mesh" },
-      { type: "text", content: " across multiple clusters serving" },
-      { type: "highlight", content: " 500+ microservices," },
-      { type: "text", content: " strengthening traffic control and production reliability for platform-managed services.\n\n" },
-
-      { type: "bold", content: "• Cost-Saving Initiatives:\n" },
-      { type: "text", content: "    - Replatformed Kubernetes workloads onto" },
-      { type: "highlight", content: " AWS Graviton-based instances" },
-      { type: "text", content: " through ARM image build and deployment pipelines, generating" },
-      { type: "highlight", content: " $270,000 in savings.\n" },
-      { type: "text", content: "    - Automated EC2 and EBS cleanup to remove redundant capacity, driving" },
-      { type: "highlight", content: " $100,000+ annual savings.\n\n" },
-
-      { type: "bold", content: "• Isolated Sandbox Testing:\n" },
-      { type: "text", content: "    - Designed an isolated sandbox testing model for Kubernetes-native applications based on" },
-      { type: "highlight", content: " Shift Left Testing," },
-      { type: "text", content: " driving a" },
-      { type: "highlight", content: " 40% reduction" },
-      { type: "text", content: " in error rates before production rollout.\n" },
-      { type: "text", content: "    - Used" },
-      { type: "highlight", content: " Kubernetes Operators" },
-      { type: "text", content: " and" },
-      { type: "highlight", content: " Istio reliability features" },
-      { type: "text", content: " to make the solution repeatable and production-like, with plans to open-source the approach.\n\n" },
-
-      { type: "bold", content: "• Chaos Testing Enhancements:\n" },
-      { type: "text", content: "    - Engineered an in-house chaos testing mechanism using Kubernetes Operators and Istio fault injection to validate resiliency across" },
-      { type: "highlight", content: " 50+ microservices.\n" },
-      { type: "text", content: "    - Extended resilience testing to infrastructure level with" },
-      { type: "highlight", content: " AWS Fault Injection Simulator" },
-      { type: "text", content: " on clusters spanning" },
-      { type: "highlight", content: " 150+ nodes.\n\n" },
-
-      { type: "bold", content: "• Repository Migration:\n" },
-      { type: "text", content: "    - Developed migration and validation tooling to move" },
-      { type: "highlight", content: " 1000+ repositories" },
-      { type: "text", content: " from GitHub to GitLab across" },
-      { type: "highlight", content: " 5 language ecosystems," },
-      { type: "text", content: " saving around" },
-      { type: "highlight", content: " $40,000 annually.\n\n" },
-
-      { type: "bold", content: "• Slack Workflows and Automation:\n" },
-      { type: "text", content: "    - Automated production escalation setup with a Slack workflow that integrated" },
-      { type: "highlight", content: " Jira, PagerDuty," },
-      { type: "text", content: " and" },
-      { type: "highlight", content: " Google Meet," },
-      { type: "text", content: " reducing manual coordination during incidents.\n" },
-      { type: "text", content: "    - Implemented a custom Slackbot for access management and routine developer tasks; cut manual workload by" },
-      { type: "highlight", content: " 30%" },
-      { type: "text", content: " and saved the team" },
-      { type: "highlight", content: " 50+ hours monthly.\n\n" },
-
-      { type: "bold", content: "• DevOps Help-Desk:\n" },
-      { type: "text", content: "    - Developed an internal portal to manage and route developer on-call requests, supporting" },
-      { type: "highlight", content: " 400+ requests/month" },
-      { type: "text", content: " through Jira Service Management and Slack integrations.\n" },
-      { type: "text", content: "    - Introduced" },
-      { type: "highlight", content: " SLAs" },
-      { type: "text", content: " and reporting for recurring issue analysis, streamlining support prioritization and reducing tickets by" },
-      { type: "highlight", content: " 10% month-over-month." },
+    sections: [
+      {
+        heading: "Cost savings",
+        bullets: [
+          "Moved Kubernetes workloads to **AWS Graviton** with ARM build and deploy pipelines, saving **$270K**.",
+          "Automated EC2 and EBS cleanup, saving **$100K+ a year**, and migrated **1000+ repos** from GitHub to GitLab, saving **$40K a year**.",
+        ],
+      },
+      {
+        heading: "Istio service mesh",
+        bullets: [
+          "Ran Istio across **500+ microservices**, cut inter-AZ data transfer costs by **70%** with locality-aware routing, and made mesh upgrades **zero-downtime** with canary rollouts.",
+        ],
+      },
+      {
+        heading: "Reliability & tooling",
+        bullets: [
+          "Designed isolated sandbox testing that cut pre-production errors by **40%**, and in-house chaos testing with **Kubernetes Operators**, Istio fault injection and AWS FIS across **50+ services**.",
+          "Automated incident escalation and access requests with Slack workflows, saving **50+ hours a month**, and built a help desk handling **400+ requests a month**.",
+        ],
+      },
     ],
     link: "https://www.mindtickle.com/",
   },
@@ -187,32 +85,15 @@ const EXPERIENCE = [
     date: "2-month engagement",
     title: "Platform Architect (12,000+ Sites)",
     company: "Freelance Project",
-    description: [
-      { type: "bold", content: "• Platform Architecture & Cost Optimization:\n" },
-      { type: "text", content: "    - Designed and delivered a Kubernetes-based hosting platform for" },
-      { type: "highlight", content: " 12,000+ internal websites," },
-      { type: "text", content: " reducing monthly hosting costs by" },
-      { type: "highlight", content: " ~$25k/month," },
-      { type: "text", content: " from ~$30k to ~$5k/month.\n" },
-      { type: "text", content: "    - Engineered the platform's" },
-      { type: "highlight", content: " database layer, observability, security," },
-      { type: "text", content: " and access controls end-to-end, with automated" },
-      { type: "highlight", content: " DNS, SSL certificate management," },
-      { type: "text", content: " and monitoring at 12,000-site scale.\n" },
-      { type: "text", content: "    - Optimized traffic-based performance with" },
-      { type: "highlight", content: " Redis + local caching" },
-      { type: "text", content: " and" },
-      { type: "highlight", content: " Autoscaling.\n\n" },
-
-      { type: "bold", content: "• Automation & Operational Tooling:\n" },
-      { type: "text", content: "    - Developed automation tooling for bulk content push and theme/plugin management at scale using custom scripts and" },
-      { type: "highlight", content: " WP CLI.\n" },
-      { type: "text", content: "    - Exposed" },
-      { type: "highlight", content: " API endpoints" },
-      { type: "text", content: " to automate operational website actions such as article publishing and plugin-driven workflows across the fleet.\n" },
-      { type: "text", content: "    - Coordinated delivery for demo and client-critical sites, handling access, plugin procurement, timelines, and end-to-end execution." },
+    sections: [
+      {
+        bullets: [
+          "Designed a Kubernetes hosting platform for **12,000+ websites**, cutting hosting costs from **~$30K to ~$5K a month**.",
+          "Owned the database layer, observability, security and access end to end, with automated DNS, SSL and monitoring at fleet scale, plus **Redis** caching and autoscaling for traffic spikes.",
+          "Built bulk automation with **WP-CLI** and API endpoints for publishing, theme and plugin rollouts across the fleet.",
+        ],
+      },
     ],
-    link: "",
   },
 ];
 ---
@@ -220,11 +101,7 @@ const EXPERIENCE = [
 <ol class="relative border-s border-gray-200 ml-3">
   {
     EXPERIENCE.map((experience, index) => (
-      <li
-        data-scroll-left
-        style={`transition-delay: ${index * 150}ms`}
-        class="lg:text-xl mb-10 ms-4"
-      >
+      <li data-scroll-left style={`transition-delay: ${index * 150}ms`} class="lg:text-xl mb-10 ms-4">
         <ExperienceItem {...experience} />
       </li>
     ))

@@ -19,7 +19,7 @@ There are no tests or linting scripts configured.
 
 ### Content System
 
-Blog posts use Astro's content collections with a glob loader (`src/content.config.ts`). Posts live in `src/content/blog/` as Markdown/MDX files. Each post requires frontmatter: `title`, `description` (max 160 chars), `pubDate`, `category` (one of: DevOps, Kubernetes, Cloud, CI-CD, Platform-Engineering, Tutorials, Career, Tools), and optional `tags`, `heroImage`, `draft`, etc.
+Blog posts use Astro's content collections with a glob loader (`src/content.config.ts`). Posts live in `src/content/blog/` as Markdown/MDX files. Each post requires frontmatter: `title`, `description` (max 160 chars), `pubDate`, `category` (an array of one or more of: DevOps, Kubernetes, Cloud, CI-CD, Platform-Engineering, Tutorials, Career, Tools, GitLab, AWS), and optional `tags`, `heroImage`, `draft`, etc.
 
 ### Routing
 
@@ -27,15 +27,17 @@ Blog posts use Astro's content collections with a glob loader (`src/content.conf
 - `src/pages/blogs/index.astro` — blog listing
 - `src/pages/blogs/[slug].astro` — individual blog posts (dynamic route from content collection)
 - `src/pages/blogs/category/` and `src/pages/blogs/tag/` — category/tag filtered views
-- `src/pages/rss.xml.ts` — RSS feed endpoint
+- `src/pages/rss.xml.ts` — RSS feed endpoint (full post HTML for `.md` posts)
+- `src/pages/og/[...route].ts` — build-time Open Graph images via `astro-og-canvas`: `/og/default.png`, `/og/blogs.png`, `/og/blogs/<post-id>.png`. Blog posts use their card unless `heroImage` is set
 - `src/pages/404.astro` — custom 404
 
 ### Key Directories
 
-- `src/components/` — Astro components for both the portfolio (About, Experience, Projects, Skills, Socials) and blog (`blog/` subdirectory)
+- `src/components/` — Astro components for both the portfolio (About, Experience, Skills, Socials) and blog (`blog/` subdirectory). Experience entries in `Experience.astro` are plain-string bullets grouped under headings: `**text**` renders as a highlight and `[text](url)` as a link (parsed in `ExperienceItem.astro`)
 - `src/constants/Tags.js` — centralized skill/technology tag definitions with associated icon components
 - `src/icons/` — SVG icon components (imported by Tags.js and used throughout)
-- `src/layouts/Layout.astro` — base layout with SEO meta tags, Open Graph, Twitter Cards, JSON-LD schema
+- `src/layouts/Layout.astro` — base layout with SEO meta tags, Open Graph, Twitter Cards. JSON-LD: `Person` on the home page (`Schema.astro`), `BlogPosting` on each post (`blogs/[slug].astro`)
+- `src/assets/og-avatar.png` — round-cropped portrait used as the logo on OG cards (build input only)
 - `src/utils/readingTime.ts` — blog post reading time calculator
 
 ### Styling

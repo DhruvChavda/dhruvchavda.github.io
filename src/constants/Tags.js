@@ -4,12 +4,6 @@ import SlackIcon from "../icons/Slack.astro";
 import GitLeaksIcon from "../icons/GitLeaks.astro";
 import InfisicalIcon from "../icons/Infisical.astro";
 import EntraIDIcon from "../icons/EntraID.astro";
-import Flexibility from "../icons/Flexibility.astro";
-import Team from "../icons/Team.astro";
-import Iniciative from "../icons/Iniciative.astro";
-import Critic from "../icons/Critic.astro";
-import ProblemResolution from "../icons/ProblemResolution.astro";
-import Learn from "../icons/Learn.astro";
 
 // Simple Icons CDN base URL (serves SVGs in any color)
 const si = (slug) => `https://cdn.simpleicons.org/${slug}/white`;
@@ -29,6 +23,9 @@ export const TAGS = {
   DOCKER: cdn("Docker", "docker"),
   DIGITALOCEAN: cdn("DigitalOcean", "digitalocean"),
   CLOUDFLARE: cdn("Cloudflare", "cloudflare"),
+  // No Simple Icons logo for these: use the Kubernetes and CNCF marks
+  KARPENTER: cdn("Karpenter", "kubernetes"),
+  KEDA: cdn("KEDA", "cncf"),
 
   // CI/CD & Monitoring
   GITLAB: cdn("GitLab Pipelines", "gitlab"),
@@ -43,6 +40,15 @@ export const TAGS = {
   SUMOLOGIC: cdn("Sumologic", "sumologic"),
   PAGERDUTY: cdn("PagerDuty", "pagerduty"),
   LOKI: cdn("Loki (Log Aggregation)", "grafana"),
+  TEMPO: cdn("Tempo (Tracing)", "grafana"),
+  OPENTELEMETRY: cdn("OpenTelemetry", "opentelemetry"),
+
+  // Security, Governance & Platform
+  CLOUDFLARE_ZT: cdn("Cloudflare Zero Trust", "cloudflare"),
+  IAM_IDENTITY_CENTER: local("AWS IAM Identity Center", Aws),
+  OPENCOST: cdn("OpenCost", "cncf"),
+  BACKSTAGE: cdn("Backstage", "backstage"),
+  MCP: cdn("MCP Servers", "modelcontextprotocol"),
 
   // Programming Languages
   PYTHON: cdn("Python", "python"),
@@ -57,14 +63,6 @@ export const TAGS = {
   AIRFLOW: cdn("Apache Airflow", "apacheairflow"),
   INFISICAL: local("Infisical", InfisicalIcon),
   ENTRA: local("Microsoft Entra ID", EntraIDIcon),
-
-  // Soft Skills (local SVG components — no CDN equivalent)
-  FLEXIBILITY: local("Flexibility and Adaptability", Flexibility),
-  TEAMWORK: local("Teamwork", Team),
-  INITIATIVE: local("Proactivity", Iniciative),
-  CRITIC: local("Critical Thinking", Critic),
-  PROBLEMRES: local("Problem Solving", ProblemResolution),
-  LEARN: local("Always Learning", Learn),
 
   // Version Control
   GIT: cdn("Git", "git"),

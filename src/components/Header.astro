@@ -12,15 +12,16 @@ const isBlogPage = Astro.url.pathname.startsWith("/blogs");
   <nav
     class="container mx-auto lg:w-[740px] flex flex-col lg:flex-row items-center justify-between p-5"
   >
-    <div class="id=mailHeader flex space-x-4 md:space-x-3 mb-4 lg:mb-0">
-      <!-- href="mailto:chavdadhruv0505@gmail.com" -->
-      <a
+    <div class="flex space-x-4 md:space-x-3 mb-4 lg:mb-0">
+      <button
         id="copyButton"
+        type="button"
+        aria-label="Copy email address chavdadhruv0505@gmail.com"
         class="rounded-full text-white flex justify-center items-center gap-x-2 hover:scale-110 hover transition"
       >
         <Gmail class="size-4 lg:size-6" />
         chavdadhruv0505@gmail.com
-      </a>
+      </button>
     </div>
     <div class="flex items-center space-x-4 md:space-x-4">
       <a
@@ -88,16 +89,7 @@ const isBlogPage = Astro.url.pathname.startsWith("/blogs");
       }, { passive: true });
     }
 
-    const mailButton = document.getElementById("mailButton");
     const copyButton = document.getElementById("copyButton");
-
-    if (mailButton) {
-      mailButton.addEventListener("click", () => {
-        const subject = encodeURIComponent("Contacto Portfolio");
-        const email = "pav.dev3@gmail.com";
-        window.location.href = `mailto:${email}?subject=${subject}`;
-      });
-    }
 
     if (copyButton) {
       copyButton.addEventListener("click", () => {
