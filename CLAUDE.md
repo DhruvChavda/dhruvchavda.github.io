@@ -21,6 +21,8 @@ There are no tests or linting scripts configured.
 
 Blog posts use Astro's content collections with a glob loader (`src/content.config.ts`). Posts live in `src/content/blog/` as Markdown/MDX files. Each post requires frontmatter: `title`, `description` (max 160 chars), `pubDate`, `category` (an array of one or more of: DevOps, Kubernetes, Cloud, CI-CD, Platform-Engineering, Tutorials, Career, Tools, GitLab, AWS), and optional `tags`, `heroImage`, `draft`, etc.
 
+Production builds hide drafts and posts whose `pubDate` is in the future (`isPublished` in `src/utils/posts.ts`, used by every page, the RSS feed and the OG route); the dev server shows everything. To schedule a post, give it a future `pubDate`: it goes live with the daily rebuild on that date.
+
 ### Routing
 
 - `src/pages/index.astro` — main portfolio page
@@ -50,4 +52,4 @@ Vite with terser minification. Shiki code highlighting with `one-dark-pro` theme
 
 ### Deployment
 
-GitHub Actions workflow (`.github/workflows/deploy.yml`) triggers on push to `main`. Uses `withastro/action@v2` to build and `actions/deploy-pages@v4` to deploy.
+GitHub Actions workflow (`.github/workflows/deploy.yml`) triggers on push to `main`, and also runs daily at 00:30 UTC to publish scheduled posts. Uses `withastro/action@v2` to build and `actions/deploy-pages@v4` to deploy.

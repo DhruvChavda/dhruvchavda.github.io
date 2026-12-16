@@ -1,14 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import { isPublished } from "../../../utils/posts";
 import Layout from "../../../layouts/Layout.astro";
 import SectionContainer from "../../../components/SectionContainer.astro";
 import BlogCard from "../../../components/blog/BlogCard.astro";
 import { getReadingTime } from "../../../utils/readingTime";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true;
-  });
+  const posts = await getCollection("blog", isPublished);
   const categories = [...new Set(posts.flatMap((p) => p.data.category))];
   return categories.map((category) => ({
     params: { category: category.toLowerCase() },

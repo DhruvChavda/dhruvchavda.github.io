@@ -7,6 +7,10 @@ on:
     branches: [main]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+  # Daily rebuild at 00:30 UTC (06:00 IST) so posts with a future pubDate go live
+  # on their date without a push (see src/utils/posts.ts)
+  schedule:
+    - cron: "30 0 * * *"
 
 # Allow this job to clone the repo and create a page deployment
 permissions:

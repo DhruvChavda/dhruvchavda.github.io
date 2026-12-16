@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { isPublished } from "../../utils/posts";
 import Layout from "../../layouts/Layout.astro";
 import SectionContainer from "../../components/SectionContainer.astro";
 import TableOfContents from "../../components/blog/TableOfContents.astro";
@@ -8,9 +9,7 @@ import BlogTagBadge from "../../components/blog/BlogTagBadge.astro";
 import { getReadingTime } from "../../utils/readingTime";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true;
-  });
+  const posts = await getCollection("blog", isPublished);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },

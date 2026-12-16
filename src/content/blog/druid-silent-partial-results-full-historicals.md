@@ -1,7 +1,7 @@
 ---
 title: "No Alerts, No Crashes, 389 Missing Segments: How Apache Druid Silently Returned Partial Data"
 description: "Every Druid pod was healthy, no alert fired, and for three days queries quietly returned partial results. How full historicals hid 389 segments."
-pubDate: 2026-12-16
+pubDate: 2026-12-23
 category: ["Kubernetes", "AWS", "DevOps"]
 tags: ["druid", "kubernetes", "eks", "incident", "capacity-planning", "prometheus", "alerting", "sre"]
 draft: false

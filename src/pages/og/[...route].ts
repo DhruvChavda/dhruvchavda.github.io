@@ -1,6 +1,7 @@
 // Build-time Open Graph images (1200x630 PNG) for link previews on LinkedIn, X, Slack, etc.
 // Generates /og/default.png, /og/blogs.png and /og/blogs/<post-id>.png.
 import { getCollection } from "astro:content";
+import { isPublished } from "../../utils/posts";
 import { OGImageRoute } from "astro-og-canvas";
 
 interface OGPage {
@@ -8,8 +9,8 @@ interface OGPage {
   description: string;
 }
 
-// Same filter as the blog pages: drafts get a card in dev only
-const posts = await getCollection("blog", ({ data }) => (import.meta.env.PROD ? data.draft !== true : true));
+// Same filter as the blog pages: drafts and future posts get a card in dev only
+const posts = await getCollection("blog", isPublished);
 
 const pages: Record<string, OGPage> = {
   default: {

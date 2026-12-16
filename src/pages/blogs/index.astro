@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { isPublished } from "../../utils/posts";
 import Layout from "../../layouts/Layout.astro";
 import SectionContainer from "../../components/SectionContainer.astro";
 import BlogCard from "../../components/blog/BlogCard.astro";
@@ -7,9 +8,7 @@ import BlogTagBadge from "../../components/blog/BlogTagBadge.astro";
 import { getReadingTime } from "../../utils/readingTime";
 
 const allPosts = (
-  await getCollection("blog", ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true;
-  })
+  await getCollection("blog", isPublished)
 ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const categories = [...new Set(allPosts.flatMap((post) => post.data.category))];

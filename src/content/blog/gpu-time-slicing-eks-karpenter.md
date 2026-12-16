@@ -1,7 +1,7 @@
 ---
 title: "Four Models, One GPU: Time-Slicing on EKS With Karpenter (and Where Karpenter Gets Confused)"
 description: "Sharing A10G GPUs between models on EKS with NVIDIA time-slicing and Karpenter, and the traps: no memory isolation, phantom nodes, and a vCPU quota."
-pubDate: 2026-12-16
+pubDate: 2026-12-30
 category: ["Kubernetes", "AWS", "Platform-Engineering"]
 tags: ["kubernetes", "eks", "karpenter", "gpu", "nvidia", "time-slicing", "mlops", "cost-optimization"]
 draft: false

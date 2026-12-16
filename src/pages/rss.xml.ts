@@ -1,5 +1,6 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { isPublished } from "../utils/posts";
 import type { APIContext } from "astro";
 
 // Feed readers resolve links against the feed, not the site, so make
@@ -11,7 +12,7 @@ function absolutizeUrls(html: string, site: URL): string {
 
 export async function GET(context: APIContext) {
   const site = context.site!;
-  const posts = (await getCollection("blog", ({ data }) => data.draft !== true)).sort(
+  const posts = (await getCollection("blog", isPublished)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
