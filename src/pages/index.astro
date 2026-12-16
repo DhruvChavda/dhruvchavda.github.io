@@ -20,9 +20,9 @@ import Schema from "../components/Schema.astro";
 import Topmate from "../icons/Topmate.astro";
 import Download from "../icons/Download.astro";
 
-const title = "Dhruv Chavda — DevOps/SRE & Platform Engineer | CKA • ICA Certified";
-const description = "DevOps/SRE & Platform Engineer with 4+ years of experience in Kubernetes, Docker, AWS, and platform automation. CKA & ICA certified specialist in Istio, K8s Operators, and cost optimization.";
-const keywords = "DevOps, Kubernetes, Docker, AWS, Terraform, CI/CD, SRE, Cloud Engineer, Istio, Infrastructure";
+const title = "Dhruv Chavda — DevOps/SRE, Cloud Architecture & Infra Security | CKA • ICA";
+const description = "CKA & ICA certified DevOps/SRE engineer with 5+ years building secure Kubernetes platforms on AWS, now also owning cloud architecture, infrastructure security, and governance.";
+const keywords = "DevOps, SRE, Cloud Architecture, Infrastructure Security, Cloud Governance, Zero Trust, Kubernetes, AWS, Terraform, CI/CD, Istio, Platform Engineering";
 const socialProfiles = [
   "https://www.linkedin.com/in/dhruvchavda2712/",
   "https://github.com/DhruvChavda",
@@ -35,16 +35,15 @@ const socialProfiles = [
 	title={title}
 	description={description}
 	keywords={keywords}
-	ogImage="/pictures/potrait.webp"
 >
 	<Schema
 		name="Dhruv Chavda"
-		title="DevOps/SRE & Platform Engineer"
+		title="DevOps/SRE Engineer · Cloud Architecture & Infrastructure Security"
 		description={description}
 		image="https://dhruvchavda.in/pictures/potrait.webp"
 		url="https://dhruvchavda.in"
 		email="chavdadhruv0505@gmail.com"
-		location="Pune"
+		location="Bangalore"
 		socialProfiles={socialProfiles}
 	/>
 	<main class="px-2">
@@ -72,16 +71,13 @@ const socialProfiles = [
 			</p>
 			<p class="lg:text-xl text-white max-w-[700px] text-pretty mt-3">
 				<span>
-					<span>I'm a </span>
-					<Highlight>CKA & ICA Certified</Highlight> 
-					<span>DevOps/SRE/Platform Engineer with</span>
-					<Highlight color="green">over 4 years of hands-on experience</Highlight>
-					<span>in Kubernetes, Docker, and AWS cloud services. I specialize in</span>
-					<Highlight>Istio, K8s Operators, optimizing workflows,</Highlight>
-					<span>and implementing</span>
-					<Highlight>cost-saving strategies</Highlight>
-
-			</span>
+					<span>I'm a</span>
+					<Highlight>CKA & ICA certified</Highlight>
+					<span>engineer who builds cloud platforms that are</span>
+					<Highlight color="green">secure by default, reliable at scale,</Highlight>
+					<span>and</span>
+					<Highlight>cost-efficient.</Highlight>
+				</span>
 			</p>
 
 			<nav class="flex gap-4 mt-8 flex-wrap">
@@ -97,11 +93,15 @@ const socialProfiles = [
 
 				<SocialPill href="https://www.credly.com/users/dhruvchavda">
 					<Credly class="size-4 lg:size-6" />
-					Credly	
-				</SocialPill>			<SocialPill href="https://topmate.io/dhruvchavda/">
-				<Topmate class="size-4 lg:size-6" />
-				Topmate
-			</SocialPill>				<SocialPill href="#">
+					Credly
+				</SocialPill>
+
+				<SocialPill href="https://topmate.io/dhruvchavda/">
+					<Topmate class="size-4 lg:size-6" />
+					Topmate
+				</SocialPill>
+
+				<SocialPill href="mailto:chavdadhruv0505@gmail.com">
 					<Mail class="size-4 lg:size-6" />
 					chavdadhruv0505@gmail.com
 				</SocialPill>
@@ -145,7 +145,7 @@ const socialProfiles = [
 			</h2>
 			<Experience />
 		</SectionContainer>
-		<SectionContainer id="Socials">
+		<SectionContainer id="socials">
 			<h2 class="group text-2xl font-semibold mb-6 flex gap-x-3 items-center hover:opacity-80 transition-opacity cursor-pointer">
 				<a href="#socials" class="group flex gap-x-3 items-center w-full">
 					<Team class="size-10" />
@@ -154,20 +154,13 @@ const socialProfiles = [
 			</h2>
 			<Socials />
 		</SectionContainer>
-		<!-- <SectionContainer id="projects">
-			<h2 class="text-2xl font-semibold mb-6 flex gap-x-3 items-center">
-				<Code class="size-7" />
-				Projects
-			</h2>
-			<Projects />
-		</SectionContainer> -->
 	</main>
 </Layout>
 
 <script>
 	// === Typing Animation ===
 	const typedEl = document.getElementById('typed-text');
-	const titles = ['DevOps Engineer', 'Platform Architect', 'Site Reliability Engineer', 'Cloud Native Specialist'];
+	const titles = ['DevOps / SRE Engineer', 'Cloud Architect', 'Infra Security & Governance', 'Platform Engineer'];
 	let titleIndex = 0;
 	let charIndex = 0;
 	let isDeleting = false;

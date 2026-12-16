@@ -2,39 +2,48 @@
 import { TAGS } from "../constants/Tags.js";
 import Tag from "./Tag.astro";
 
-const LANGUAGE_SKILLS = [TAGS.PYTHON, TAGS.BASH, TAGS.GO, TAGS.CPP];
-const CLOUD_SKILLS = [TAGS.AWS, TAGS.DIGITALOCEAN, TAGS.KUBERNETES, TAGS.DOCKER, TAGS.ISTIO, TAGS.CLOUDFLARE];
-const AUTOMATION_SKILLS = [TAGS.HELM, TAGS.TERRAFORM, TAGS.CLOUDFORMATION];
-const CICD_SKILLS = [TAGS.GITLAB, TAGS.JENKINS, TAGS.ARGOCD, TAGS.ARGO_ROLLOUTS, TAGS.GITLEAKS];
-const LM_SKILLS = [TAGS.PROMETHEUS, TAGS.ALERTMANAGER, TAGS.GRAFANA, TAGS.PAGERDUTY, TAGS.DATADOG, TAGS.SUMOLOGIC, TAGS.LOKI];
-const SOFT_SKILLS = [
-  TAGS.FLEXIBILITY,
-  TAGS.TEAMWORK,
-  TAGS.INITIATIVE,
-  TAGS.CRITIC,
-  TAGS.PROBLEMRES,
-  TAGS.LEARN,
-];
-const TOOLS_SKILLS = [
-  TAGS.LINUX,
-  TAGS.GIT,
-  TAGS.GITHUB,
-  TAGS.SLACK,
-  TAGS.JIRA,
-  TAGS.WORDPRESS,
-  TAGS.AIRFLOW,
-  TAGS.INFISICAL,
-  TAGS.ENTRA,
-];
-
 const SKILL_GROUPS = [
-  { title: "Languages", skills: LANGUAGE_SKILLS },
-  { title: "Cloud Tech", skills: CLOUD_SKILLS },
-  { title: "Automations", skills: AUTOMATION_SKILLS },
-  { title: "CI | CD", skills: CICD_SKILLS },
-  { title: "Logging and Monitoring", skills: LM_SKILLS },
-  { title: "Soft Skills", skills: SOFT_SKILLS },
-  { title: "Tools & Systems", skills: TOOLS_SKILLS },
+  { title: "Languages", skills: [TAGS.PYTHON, TAGS.BASH, TAGS.GO, TAGS.CPP] },
+  {
+    title: "Cloud & Kubernetes",
+    skills: [
+      TAGS.AWS,
+      TAGS.KUBERNETES,
+      TAGS.DOCKER,
+      TAGS.ISTIO,
+      TAGS.KARPENTER,
+      TAGS.KEDA,
+      TAGS.CLOUDFLARE,
+      TAGS.DIGITALOCEAN,
+    ],
+  },
+  { title: "Infrastructure as Code", skills: [TAGS.TERRAFORM, TAGS.HELM, TAGS.CLOUDFORMATION] },
+  {
+    title: "CI/CD & Developer Platform",
+    skills: [TAGS.GITLAB, TAGS.ARGOCD, TAGS.ARGO_ROLLOUTS, TAGS.BACKSTAGE, TAGS.JENKINS],
+  },
+  {
+    title: "Observability",
+    skills: [
+      TAGS.PROMETHEUS,
+      TAGS.GRAFANA,
+      TAGS.LOKI,
+      TAGS.TEMPO,
+      TAGS.OPENTELEMETRY,
+      TAGS.ALERTMANAGER,
+      TAGS.PAGERDUTY,
+      TAGS.DATADOG,
+      TAGS.SUMOLOGIC,
+    ],
+  },
+  {
+    title: "Security & Governance",
+    skills: [TAGS.CLOUDFLARE_ZT, TAGS.IAM_IDENTITY_CENTER, TAGS.ENTRA, TAGS.INFISICAL, TAGS.GITLEAKS, TAGS.OPENCOST],
+  },
+  {
+    title: "Tools & Systems",
+    skills: [TAGS.MCP, TAGS.LINUX, TAGS.GIT, TAGS.GITHUB, TAGS.SLACK, TAGS.JIRA, TAGS.WORDPRESS, TAGS.AIRFLOW],
+  },
 ];
 ---
 

@@ -1,23 +1,43 @@
 ---
-import Highlight from "./Highlight.astro";
-
-interface DescriptionPart {
-  type: string;
-  content: string;
-  href?: string;
+export interface ExperienceSection {
+  heading?: string;
+  bullets: string[];
 }
 
 interface Props {
   date: string;
   title: string;
   company: string;
-  description: DescriptionPart[];
+  sections: ExperienceSection[];
+  footnote?: string;
   link?: string;
 }
 
-// Definimos la interfaz para tipar las variables
-const { date, title, company, description, link } = Astro.props;
-// TODO: El Link deberia verse mas parecido al resto de botones
+const { date, title, company, sections, footnote, link } = Astro.props;
+
+type Part = { type: "text" | "highlight"; content: string } | { type: "link"; content: string; href: string };
+
+// Inline markup in bullets: **text** is highlighted, [text](url) is a link
+const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/;
+const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
+
+function parse(text: string): Part[] {
+  return text
+    .split(TOKEN)
+    .filter(Boolean)
+    .map((part): Part => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return { type: "highlight", content: part.slice(2, -2) };
+      }
+      const link = part.match(LINK);
+      if (link) return { type: "link", content: link[1], href: link[2] };
+      return { type: "text", content: part };
+    });
+}
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const LINK_CLASS =
+  "underline decoration-white/40 underline-offset-4 hover:text-yellow-200 hover:decoration-yellow-200";
 ---
 
 <time class="mb-1 text-base font-normal leading-none text-white">{date}</time>
@@ -27,24 +47,41 @@ const { date, title, company, description, link } = Astro.props;
 <h3 class="text-xl text-yellow-200">
   {company}
 </h3>
-<p class="mb-4 text-lg font-normal text-pretty text-white mt-3 text-white/90" style="white-space: pre-wrap;">
+<div class="mb-4 mt-3 text-lg font-normal text-pretty text-white/90">
   {
-    Array.isArray(description)
-      ? description.map((part) => {
-          if (part.type === "bold") {
-            return <strong class="text-med font-bold text-white/100">{part.content}</strong>;
-          }
-          if (part.type === "highlight") {
-            return <Highlight color="green">{part.content}</Highlight>;
-          }
-          if (part.type === "link") {
-            return <a href={part.href} target="_blank" rel="noopener noreferrer" class="text-blue-400 underline hover:text-blue-300">{part.content}</a>;
-          }
-          return part.content;
-        })
-      : description
+    sections.map((section) => (
+      <div class="mt-4 first:mt-0">
+        {section.heading && <h4 class="font-bold text-white">{section.heading}</h4>}
+        <ul class="mt-1 space-y-1.5 list-disc ps-5 marker:text-white/40">
+          {section.bullets.map((bullet) => (
+            <li>
+              {parse(bullet).map((part) =>
+                part.type === "highlight" ? (
+                  <span class="text-green-300">{part.content}</span>
+                ) : part.type === "link" ? (
+                  // Kept on one line: line breaks inside <a> render as underlined spaces
+                  // prettier-ignore
+                  <a href={part.href} {...(isExternal(part.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} class={LINK_CLASS}>{part.content}</a>
+                ) : (
+                  part.content
+                ),
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
   }
-</p>
+  {
+    footnote && (
+      <p class="mt-4 text-base text-white/70">
+        {parse(footnote).map((part) =>
+          part.type === "highlight" ? <span class="text-yellow-200">{part.content}</span> : part.content,
+        )}
+      </p>
+    )
+  }
+</div>
 {
   link && (
     <a
